@@ -25,6 +25,7 @@ tmp/
 uploads/
 glossaries/uploads/
 glossaries/master/user_*/
+linkedin_screenshots/
 
 # OS / IDE
 .DS_Store

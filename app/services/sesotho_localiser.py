@@ -11,6 +11,7 @@ Supports:
 
 from __future__ import annotations
 
+import difflib
 import re
 import time
 from dataclasses import dataclass, field
@@ -506,25 +507,27 @@ def convert_za_to_ls(
 
 
 def build_word_diff(original_text: str, converted_text: str) -> list[DiffToken]:
-    """Generate aligned word-level diff tokens for UI highlighting."""
-    orig_tokens = re.split(r"(\s+|[.,!?:;\"'()\[\]{}]+)", original_text)
-    conv_tokens = re.split(r"(\s+|[.,!?:;\"'()\[\]{}]+)", converted_text)
+    """Generate SequenceMatcher-aligned word-level diff tokens (handles apostrophes/hyphen shifts)."""
+    orig_tokens = re.findall(r"\s+|[.,!?:;\"()\[\]{}]+|[^\s.,!?:;\"()\[\]{}]+", original_text)
+    conv_tokens = re.findall(r"\s+|[.,!?:;\"()\[\]{}]+|[^\s.,!?:;\"()\[\]{}]+", converted_text)
 
+    matcher = difflib.SequenceMatcher(a=orig_tokens, b=conv_tokens, autojunk=False)
     tokens: list[DiffToken] = []
-    max_len = max(len(orig_tokens), len(conv_tokens))
-    for i in range(max_len):
-        orig = orig_tokens[i] if i < len(orig_tokens) else ""
-        conv = conv_tokens[i] if i < len(conv_tokens) else ""
-        if not orig and not conv:
-            continue
-        is_word = bool(re.search(r"[a-zA-Zšōòóēèéêô]", orig + conv))
-        tokens.append(
-            DiffToken(
-                original=orig,
-                converted=conv,
-                changed=is_word and orig != conv,
-            )
-        )
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for tok in conv_tokens[j1:j2]:
+                tokens.append(DiffToken(original=tok, converted=tok, changed=False))
+        elif tag in ("replace", "insert"):
+            orig_span = "".join(orig_tokens[i1:i2]).strip()
+            for tok in conv_tokens[j1:j2]:
+                is_word = bool(re.search(r"[a-zA-Zšōòóēèéêô]", tok))
+                tokens.append(
+                    DiffToken(
+                        original=orig_span or tok,
+                        converted=tok,
+                        changed=is_word,
+                    )
+                )
     return tokens
 
 
