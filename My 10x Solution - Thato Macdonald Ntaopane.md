@@ -3,6 +3,7 @@
 **Author:** Thato Macdonald Ntaopane  
 **Track:** FlyRank Internship · Backend Development Track · Capstone  
 **Project Name:** Lentswe Lab — AI Pre-Translation, Multi-Glossary & Dual-Locale Sesotho Localisation Platform  
+**Repository:** https://github.com/ThatoNtaopane/lentswe-lab  
 
 ---
 
@@ -47,7 +48,7 @@ Lentswe Lab is built in **Python + FastAPI** on a **\$0 stack** (SQLite, `fpdf2`
 
 ```bash
 # 1. Clone and install dependencies
-git clone <your-public-repo-url>
+git clone https://github.com/ThatoNtaopane/lentswe-lab.git
 cd lentswe-lab
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
