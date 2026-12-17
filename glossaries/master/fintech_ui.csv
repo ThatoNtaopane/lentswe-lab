@@ -1,0 +1,11 @@
+source_term,target_st_za,target_st_ls,do_not_translate,notes
+account,akhaonto,ak'haonte,false,Digital banking or app user account
+statement,setatamente,setatamente,false,Monthly banking transaction statement
+payment,tefo,tefo,false,Financial payment or transfer
+password,phasewete,phaseoete,false,User login secret
+one-time pin,nomoro ya sephiri ya hang feela,nomoro ea sephiri ea hang feela,false,2FA verification code
+customer support,tshehetso ya bareki,tšhehetso ea bareki,false,Helpdesk / client support team
+verify,netefatsa,netefatsa,false,Confirm identity or action
+download,jarolla,jarolla,false,UI action verb for downloading files
+PIN,PIN,PIN,true,Keep acronym uppercase in UI strings
+OTP,OTP,OTP,true,Keep acronym uppercase in UI strings

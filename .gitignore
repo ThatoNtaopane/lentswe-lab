@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Databases & Local Runtime Artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+exports/
+tmp/
+uploads/
+glossaries/uploads/
+glossaries/master/user_*/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

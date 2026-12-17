@@ -1,0 +1,7 @@
+{
+  "welcome_banner": "Welcome to your municipal service portal.",
+  "otp_prompt": "Enter your one-time PIN {otp} to confirm payment of {amount}.",
+  "security_tip": "Do not share your password or PIN with anyone.",
+  "support_cta": "Contact customer support if you notice suspicious activity on your account.",
+  "statement_ready": "Your monthly statement is ready to download."
+}

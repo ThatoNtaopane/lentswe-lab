@@ -1,0 +1,9 @@
+source_term,target_st_za,target_st_ls,do_not_translate,notes
+clinic,tleliniki,tleliniki,false,Primary healthcare clinic
+patient,mokudi,mokuli,false,Person receiving medical care
+vaccination,ento,ento,false,Immunisation / vaccine dose
+antenatal care,tlhokomelo ya baimana,tlhokomelo ea baimana,false,Maternal clinic check-up
+appointment,kopano ya bongaka,kopano ea bongaka,false,Scheduled clinic visit
+identity document,tokomane ya boitsebiso,tokomane ea boitsebiso,false,National ID book or smart card
+report,tlaleho ya bongaka,tlaleho ea bongaka,false,Clinical lab or health report
+symptom,letshwao la bolwetse,letšoao la boloetse,false,Physical sign of illness

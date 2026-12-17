@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lentswe Lab | AI Pre-Translation & Dual-Locale Sesotho Platform</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --primary-soft: #eff6ff;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #059669;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #fff;
+      padding: 1.35rem 1.75rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand h1 { font-size: 1.55rem; font-weight: 800; display: flex; align-items: center; gap: 0.55rem; }
+    .brand p { font-size: 0.88rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .pill-tag {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      background: var(--accent); color: #fff; padding: 0.2rem 0.55rem; border-radius: 999px;
+    }
+    .auth-bar {
+      display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.5rem 0.9rem; border-radius: var(--radius); font-size: 0.85rem;
+    }
+    .nav-tabs {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 0 1.75rem; position: sticky; top: 0; z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto; display: flex; gap: 0.35rem; overflow-x: auto;
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 0.9rem 1.15rem; font-size: 0.9rem;
+      font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent;
+      white-space: nowrap; transition: 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.5rem; flex: 1; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 1.08rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card h3 { font-size: 0.96rem; margin-bottom: 0.55rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; }
+    .stat-box {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .stat-box .val { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    label.field { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 7px;
+      font-family: inherit; font-size: 0.9rem; background: #fff; color: var(--text);
+    }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+    .form-row { margin-bottom: 0.85rem; }
+    .inline-row { display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.52rem 0.95rem; border-radius: 7px; border: 1px solid #cbd5e1;
+      background: #fff; color: var(--text); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s; text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: #b45309; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+
+    .badge {
+      display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .b-master { background: var(--accent-soft); color: #92400e; }
+    .b-project { background: var(--primary-soft); color: var(--primary); }
+    .b-cache { background: var(--success-soft); color: #166534; }
+    .b-llm { background: var(--purple-soft); color: var(--purple); }
+    .b-conflict { background: var(--danger-soft); color: #991b1b; }
+    .b-za { background: #dcfce7; color: #166534; }
+    .b-ls { background: #e0e7ff; color: #3730a3; }
+
+    .switch-box {
+      display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.85rem;
+      background: var(--accent-soft); border: 1px solid #fcd34d; border-radius: 8px;
+      font-size: 0.86rem; font-weight: 600; color: #78350f;
+    }
+    .switch-box input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+    .segment-card {
+      border: 1px solid var(--border); border-radius: 9px; padding: 0.95rem 1.05rem;
+      margin-bottom: 0.8rem; background: #fff;
+    }
+    .segment-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 0.5rem; margin-bottom: 0.55rem; padding-bottom: 0.45rem; border-bottom: 1px solid #f1f5f9;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .locale-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.65rem 0.8rem; margin-top: 0.45rem; font-size: 0.92rem;
+    }
+    .conflict-banner {
+      background: #fffbeb; border: 1px solid #f59e0b; border-left: 4px solid #d97706;
+      border-radius: 7px; padding: 0.7rem 0.9rem; margin-top: 0.55rem; font-size: 0.84rem;
+    }
+    .flag-list { margin-top: 0.5rem; padding-left: 1.15rem; font-size: 0.8rem; color: #92400e; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+
+    .word-modified {
+      background: #fef08a; border-bottom: 2px solid #ca8a04; padding: 0 2px; border-radius: 3px; font-weight: 600;
+    }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.55rem; }
+    .rule-item {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem;
+      background: #f8fafc; border: 1px solid var(--border); padding: 0.45rem 0.65rem; border-radius: 7px;
+    }
+    .auth-gate {
+      max-width: 480px; margin: 2rem auto; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.65rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    #toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; background: #0f172a; color: #fff;
+      padding: 0.7rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500;
+      opacity: 0; transform: translateY(30px); transition: 0.2s; pointer-events: none; z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid var(--border); background: #fff; margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>
+          <span>Lentswe Lab</span>
+          <span class="pill-tag">st-ZA &amp; st-LS</span>
+        </h1>
+        <p>AI Pre-Translation, Multi-Glossary Master Termbase &amp; Dual-Locale Sesotho Orthography Engine</p>
+      </div>
+      <div class="auth-bar" id="authBar">
+        <span id="authStatus">Not signed in</span>
+        <a href="/docs" target="_blank" class="btn btn-sm">Swagger API /docs</a>
+        <button id="logoutBtn" class="btn btn-sm btn-danger" style="display:none" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <div class="nav-inner">
+      <button class="tab-btn active" onclick="switchTab('workbench', this)">1. Pre-Translation Workbench</button>
+      <button class="tab-btn" onclick="switchTab('glossaries', this)">2. Glossaries &amp; Master Folder</button>
+      <button class="tab-btn" onclick="switchTab('localiser', this)">3. Sesotho Localiser (st-LS ↔ st-ZA)</button>
+      <button class="tab-btn" onclick="switchTab('ledger', this)">4. TM Cache &amp; Gemini Cost Ledger</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Auth Gate shown on protected tabs if not logged in -->
+    <div id="authGate" class="auth-gate" style="display:none">
+      <h2 style="margin-bottom:0.35rem">Sign in to Lentswe Lab</h2>
+      <p class="muted" style="margin-bottom:1rem">
+        Authenticated linguists own private projects, Master Glossaries, TM caches, and PDF reports.
+        (The <strong>Sesotho Localiser</strong> tab works without signing in.)
+      </p>
+      <div class="form-row">
+        <label class="field">Email</label>
+        <input id="loginEmail" type="email" value="demo@lentswelab.dev" />
+      </div>
+      <div class="form-row">
+        <label class="field">Password</label>
+        <input id="loginPassword" type="password" value="LentsweDemo2026!" />
+      </div>
+      <div class="form-row" id="registerNameRow" style="display:none">
+        <label class="field">Full Name</label>
+        <input id="registerName" type="text" placeholder="Your full name" />
+      </div>
+      <div class="inline-row" style="margin-top:1rem">
+        <button class="btn btn-primary" onclick="submitAuth()">Sign In</button>
+        <button class="btn" id="toggleAuthModeBtn" onclick="toggleAuthMode()">Create New Account</button>
+        <button class="btn btn-accent" onclick="fillDemoCreds()">Fill Demo Account</button>
+      </div>
+      <p id="authError" style="color:var(--danger);font-size:0.83rem;margin-top:0.75rem"></p>
+    </div>
+
+    <!-- TAB 1: Pre-Translation Workbench -->
+    <section id="tab-workbench" class="tab-panel active">
+      <div id="workbenchContent">
+        <div class="grid-2">
+          <!-- Create Project -->
+          <div class="card">
+            <h2>Create Source Project</h2>
+            <div class="form-row">
+              <label class="field">Project Title</label>
+              <input id="projName" type="text" placeholder="e.g., Health Clinic Patient Leaflet" />
+            </div>
+            <div class="form-row">
+              <label class="field">English Source Text (plain text or JSON UI strings)</label>
+              <textarea id="projText" placeholder="Paste English sentences or JSON key-value strings..."></textarea>
+            </div>
+            <div class="inline-row" style="justify-content:space-between">
+              <div class="inline-row">
+                <select id="projLocale" style="width:auto">
+                  <option value="both">Output: Both st-ZA &amp; st-LS</option>
+                  <option value="st-ZA">Output: South African (st-ZA)</option>
+                  <option value="st-LS">Output: Lesotho (st-LS)</option>
+                </select>
+                <button class="btn btn-primary" onclick="createProject()">Save Project</button>
+              </div>
+              <label class="btn btn-sm" style="cursor:pointer">
+                Upload .txt/.md/.json
+                <input type="file" id="projFileInput" accept=".txt,.md,.json" style="display:none" onchange="uploadProjectFile()" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Run Pre-Translation Job -->
+          <div class="card">
+            <h2>Run Async Pre-Translation Analysis</h2>
+            <div class="form-row">
+              <label class="field">Select Project</label>
+              <select id="activeProjectSelect" onchange="renderSelectedProjectJobs()"></select>
+            </div>
+            <div class="form-row">
+              <label class="switch-box">
+                <input type="checkbox" id="useMasterToggle" checked />
+                <span>Master Glossary Folder: <strong>ON</strong> (merge all Master glossaries &amp; flag conflicts)</span>
+              </label>
+            </div>
+            <div class="grid-2" style="gap:0.75rem;margin-bottom:0.85rem">
+              <div>
+                <label class="field">Target Sesotho Locale Output</label>
+                <select id="jobLocaleSelect">
+                  <option value="both">Both st-ZA &amp; st-LS (Dual Output)</option>
+                  <option value="st-ZA">South African Sesotho (st-ZA)</option>
+                  <option value="st-LS">Lesotho Sesotho (st-LS)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field">Additional Project Glossaries (optional)</label>
+                <select id="jobProjectGlossaries" multiple style="height:68px"></select>
+              </div>
+            </div>
+            <div class="inline-row">
+              <button class="btn btn-accent" onclick="runAnalysisJob()">Run Background Analysis (202)</button>
+              <button class="btn" onclick="refreshAllData()">Refresh</button>
+            </div>
+            <p class="muted" style="margin-top:0.65rem">
+              Tip: Run the same project twice to watch <strong>TM Cache Hits</strong> jump to 100%, or toggle <strong>Master Glossary OFF</strong> to see cache invalidation &amp; conflict differences.
+            </p>
+          </div>
+        </div>
+
+        <!-- Job History & Detailed Results -->
+        <div class="card">
+          <div class="inline-row" style="justify-content:space-between;margin-bottom:0.75rem">
+            <h2 style="margin:0">Analysis Jobs &amp; Pre-Translation Results</h2>
+            <div class="inline-row" id="jobExportButtons" style="display:none">
+              <button class="btn btn-success btn-sm" onclick="downloadActivePDF()">Download PDF Report</button>
+              <button class="btn btn-sm" onclick="downloadActiveExport('csv')">Export CSV</button>
+              <button class="btn btn-sm" onclick="downloadActiveExport('json')">Export JSON</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <select id="jobHistorySelect" onchange="loadJobDetail(this.value)"></select>
+          </div>
+          <div id="jobMetricsStrip" class="stats-row"></div>
+          <div id="jobConflictsBox"></div>
+          <div id="jobSegmentsBox" style="margin-top:1rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Glossaries & Master Folder -->
+    <section id="tab-glossaries" class="tab-panel">
+      <div id="glossariesContent">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Upload Glossary (.csv or .json)</h2>
+            <div class="form-row">
+              <label class="field">Glossary Name</label>
+              <input id="gName" type="text" placeholder="e.g., Legal Compliance Terms" />
+            </div>
+            <div class="grid-2" style="gap:0.75rem;margin-bottom:0.75rem">
+              <div>
+                <label class="field">Domain</label>
+                <input id="gDomain" type="text" value="general" />
+              </div>
+              <div>
+                <label class="field">CSV / JSON File</label>
+                <input id="gFile" type="file" accept=".csv,.json" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="switch-box">
+                <input type="checkbox" id="gIsMaster" checked />
+                <span>Place in <strong>Master Glossary Folder</strong> (auto-merged when Master toggle is ON)</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" onclick="uploadGlossary()">Upload Glossary</button>
+            <p class="muted" style="margin-top:0.6rem">
+              CSV columns: <code>source_term,target_st_za,target_st_ls,do_not_translate,notes</code> (if <code>target_st_ls</code> is omitted, the Sesotho Localiser auto-generates it!).
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Master Glossary Conflict Audit</h2>
+            <p class="muted" style="margin-bottom:0.85rem">
+              Checks all glossaries in the Master Folder for differing Sesotho translations of the same English term and flags <strong>both candidate terms</strong>.
+            </p>
+            <button class="btn btn-accent" onclick="runGlossaryAudit()">Run Live Conflict Audit</button>
+            <div id="auditResultBox" style="margin-top:0.85rem"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Your Glossary Library</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Glossary</th>
+                <th>Domain</th>
+                <th>Master Folder</th>
+                <th>Terms</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" id="glossaryDetailCard" style="display:none">
+          <h2 id="glossaryDetailTitle">Glossary Terms</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>English Source</th>
+                <th>st-ZA (PanSALB)</th>
+                <th>st-LS (Lesotho)</th>
+                <th>DNT</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryTermsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Embedded Dual-Locale Sesotho Orthography Localiser -->
+    <section id="tab-localiser" class="tab-panel">
+      <div class="card">
+        <div class="inline-row" style="justify-content:space-between;margin-bottom:0.9rem">
+          <div>
+            <h2 style="margin:0">Sesotho Orthography Localiser (st-LS ↔ st-ZA)</h2>
+            <p class="muted">Deterministic 12-rule engine processing Lesotho (PEMS 1833) and South African (PanSALB) Sesotho — outputting in both locales.</p>
+          </div>
+          <div class="inline-row">
+            <select id="locDirection" style="width:auto" onchange="runLocaliser()">
+              <option value="both">Dual Output (Both st-ZA &amp; st-LS)</option>
+              <option value="ls_to_za">Lesotho (st-LS) ➜ South Africa (st-ZA)</option>
+              <option value="za_to_ls">South Africa (st-ZA) ➜ Lesotho (st-LS)</option>
+            </select>
+            <button class="btn btn-primary" onclick="runLocaliser()">Localise Now</button>
+          </div>
+        </div>
+
+        <div class="inline-row" style="margin-bottom:1rem" id="sampleButtonsBar">
+          <span class="muted"><strong>Load Test Corpora:</strong></span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box"><div class="val" id="locDetected">-</div><div class="lbl">Detected Input Locale</div></div>
+          <div class="stat-box"><div class="val" id="locWords">0</div><div class="lbl">Words Analyzed</div></div>
+          <div class="stat-box"><div class="val" id="locChanges">0</div><div class="lbl">Orthographic Adaptations</div></div>
+          <div class="stat-box"><div class="val" id="locSpeed">0 ms</div><div class="lbl">Backend Engine Time</div></div>
+        </div>
+
+        <div class="form-row">
+          <label class="field">Input Sesotho Text (either Lesotho st-LS or South African st-ZA)</label>
+          <textarea id="locInput" oninput="debouncedLocalise()" placeholder="Ngola kapa o manehe mongolo wa Sesotho mona..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="inline-row" style="justify-content:space-between;margin-bottom:0.35rem">
+              <span class="badge b-za">South African Standard (st-ZA · PanSALB)</span>
+              <button class="btn btn-sm" onclick="copyText('locOutZA')">Copy st-ZA</button>
+            </div>
+            <div id="locOutZA" class="locale-box" style="min-height:170px;white-space:pre-wrap"></div>
+          </div>
+          <div>
+            <div class="inline-row" style="justify-content:space-between;margin-bottom:0.35rem">
+              <span class="badge b-ls">Lesotho Standard (st-LS · PEMS 1833)</span>
+              <button class="btn btn-sm" onclick="copyText('locOutLS')">Copy st-LS</button>
+            </div>
+            <div id="locOutLS" class="locale-box" style="min-height:170px;white-space:pre-wrap"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem">
+          <label class="inline-row" style="font-size:0.84rem;font-weight:600;margin-bottom:0.65rem">
+            <input type="checkbox" id="locHighlightDiff" checked onchange="runLocaliser()" />
+            <span>Highlight orthographic adaptations in dual output</span>
+          </label>
+          <h3>Configurable Phonological Rules (12 Rules)</h3>
+          <div class="rules-grid" id="rulesCheckboxes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TM Cache & Gemini Cost Ledger -->
+    <section id="tab-ledger" class="tab-panel">
+      <div id="ledgerContent">
+        <div class="stats-row" id="ledgerStats"></div>
+        <div class="card">
+          <div class="inline-row" style="justify-content:space-between;margin-bottom:0.75rem">
+            <h2 style="margin:0">Translation Memory (TM) Cache Entries</h2>
+            <button class="btn btn-danger btn-sm" onclick="clearCache()">Clear TM Cache</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>English Segment</th>
+                <th>st-ZA Cached</th>
+                <th>st-LS Cached</th>
+                <th>Glossary Fingerprint</th>
+                <th>Cache Hits</th>
+              </tr>
+            </thead>
+            <tbody id="cacheTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Gemini LLM Usage &amp; Cost Log</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Model / Mode</th>
+                <th>Prompt Tokens</th>
+                <th>Output Tokens</th>
+                <th>Est. Cost (USD)</th>
+                <th>Latency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="llmLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <footer>
+    <strong>Lentswe Lab</strong> · Built by Thato Macdonald Ntaopane · Python / FastAPI + SQLite + Gemini API + fpdf2 · Dual-Locale Sesotho (`st-ZA` &amp; `st-LS`)
+  </footer>
+
+  <script>
+    const RULES_META = [
+      ["l_to_d", "1. Allophonic l ↔ d (before i, u)"],
+      ["kh_to_kg", "2. Velar kh ↔ kg"],
+      ["ch_to_tjh", "3. Palatal ch ↔ tjh"],
+      ["ts_to_tsh", "4. Affricate tš ↔ tsh"],
+      ["geminate_nasals", "5. Geminates 'm/'n ↔ mm/nn"],
+      ["glides_w", "6. Labial glides oa/oe ↔ wa/we"],
+      ["glides_y", "7. Palatal glides ea/eo ↔ ya/yo"],
+      ["focus_marker", "8. Focus -a- (kea ↔ ke a)"],
+      ["pronouns_u_to_o", "9. 2nd Person u ↔ o"],
+      ["compound_hyphens", "10. Compounds (bo-ntate ↔ bontate)"],
+      ["diacritics", "11. Diacritic normalization"],
+      ["absolute_pronouns", "12. Pronouns (eena ↔ yena)"]
+    ];
+
+    let authToken = localStorage.getItem("lentswe_token") || "";
+    let currentUser = null;
+    let isRegisterMode = false;
+    let activeTab = "workbench";
+    let activeJobId = null;
+    let localiserSamples = {};
+    let locTimer = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    async function api(path, opts = {}) {
+      const headers = opts.headers ? { ...opts.headers } : {};
+      if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
+      if (!(opts.body instanceof FormData) && opts.body && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
+      }
+      const res = await fetch(path, { ...opts, headers });
+      if (res.status === 401 && path !== "/api/auth/login") {
+        logout(true);
+        throw new Error("Please sign in to continue.");
+      }
+      if (!res.ok) {
+        let detail = `Request failed (${res.status})`;
+        try { const err = await res.json(); detail = err.detail || detail; } catch {}
+        throw new Error(detail);
+      }
+      if (res.status === 204) return null;
+      const ct = res.headers.get("content-type") || "";
+      return ct.includes("application/json") ? res.json() : res;
+    }
+
+    function switchTab(name, btn) {
+      activeTab = name;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`tab-${name}`).classList.add("active");
+      updateAuthVisibility();
+      if (name === "ledger" && authToken) loadLedger();
+      if (name === "glossaries" && authToken) loadGlossaries();
+    }
+
+    function updateAuthVisibility() {
+      const needsAuth = activeTab !== "localiser";
+      const loggedIn = Boolean(authToken && currentUser);
+      document.getElementById("authGate").style.display = (needsAuth && !loggedIn) ? "block" : "none";
+      document.getElementById("workbenchContent").style.display = loggedIn ? "block" : "none";
+      document.getElementById("glossariesContent").style.display = loggedIn ? "block" : "none";
+      document.getElementById("ledgerContent").style.display = loggedIn ? "block" : "none";
+      document.getElementById("logoutBtn").style.display = loggedIn ? "inline-flex" : "none";
+      document.getElementById("authStatus").textContent = loggedIn
+        ? `Signed in: ${currentUser.full_name} (${currentUser.email})`
+        : "Not signed in";
+    }
+
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("registerNameRow").style.display = isRegisterMode ? "block" : "none";
+      document.getElementById("toggleAuthModeBtn").textContent = isRegisterMode ? "Back to Sign In" : "Create New Account";
+    }
+
+    function fillDemoCreds() {
+      isRegisterMode = false;
+      document.getElementById("registerNameRow").style.display = "none";
+      document.getElementById("loginEmail").value = "demo@lentswelab.dev";
+      document.getElementById("loginPassword").value = "LentsweDemo2026!";
+      toast("Demo credentials filled — click Sign In!");
+    }
+
+    async function submitAuth() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const errEl = document.getElementById("authError");
+      errEl.textContent = "";
+      try {
+        const endpoint = isRegisterMode ? "/api/auth/register" : "/api/auth/login";
+        const body = isRegisterMode
+          ? { email, password, full_name: document.getElementById("registerName").value.trim() }
+          : { email, password };
+        const data = await api(endpoint, { method: "POST", body: JSON.stringify(body) });
+        authToken = data.access_token;
+        currentUser = data.user;
+        localStorage.setItem("lentswe_token", authToken);
+        toast(`Welcome, ${currentUser.full_name}!`);
+        updateAuthVisibility();
+        await refreshAllData();
+      } catch (e) {
+        errEl.textContent = e.message;
+      }
+    }
+
+    function logout(silent = false) {
+      authToken = "";
+      currentUser = null;
+      localStorage.removeItem("lentswe_token");
+      updateAuthVisibility();
+      if (!silent) toast("Signed out.");
+    }
+
+    async function refreshAllData() {
+      if (!authToken) return;
+      await Promise.all([loadProjects(), loadGlossaries(), loadJobs(), loadLedger()]);
+    }
+
+    // --- Projects & Jobs ---
+    async function loadProjects() {
+      const projects = await api("/api/projects");
+      const sel = document.getElementById("activeProjectSelect");
+      sel.innerHTML = projects.length
+        ? projects.map(p => `<option value="${p.id}">#${p.id} — ${esc(p.name)}</option>`).join("")
+        : `<option value="">No projects yet — create one on the left</option>`;
+    }
+
+    async function createProject() {
+      const name = document.getElementById("projName").value.trim();
+      const source_text = document.getElementById("projText").value.trim();
+      const target_locale_mode = document.getElementById("projLocale").value;
+      if (!name || !source_text) return toast("Enter a project name and English source text.");
+      try {
+        await api("/api/projects", {
+          method: "POST",
+          body: JSON.stringify({ name, source_text, target_locale_mode, use_master_glossary: true })
+        });
+        document.getElementById("projName").value = "";
+        document.getElementById("projText").value = "";
+        toast("Project saved!");
+        await loadProjects();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function uploadProjectFile() {
+      const input = document.getElementById("projFileInput");
+      if (!input.files.length) return;
+      const fd = new FormData();
+      fd.append("file", input.files[0]);
+      fd.append("target_locale_mode", document.getElementById("projLocale").value);
+      try {
+        await api("/api/projects/upload", { method: "POST", body: fd });
+        input.value = "";
+        toast("Source file uploaded as a new project!");
+        await loadProjects();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function runAnalysisJob() {
+      const projectId = document.getElementById("activeProjectSelect").value;
+      if (!projectId) return toast("Select or create a project first.");
+      const use_master_glossary = document.getElementById("useMasterToggle").checked;
+      const target_locale_mode = document.getElementById("jobLocaleSelect").value;
+      const projGlossIds = Array.from(document.getElementById("jobProjectGlossaries").selectedOptions).map(o => Number(o.value));
+      try {
+        const job = await api(`/api/projects/${projectId}/analyze`, {
+          method: "POST",
+          body: JSON.stringify({
+            target_locale_mode,
+            use_master_glossary,
+            project_glossary_ids: projGlossIds
+          })
+        });
+        toast(`Background job #${job.id} queued (202 Accepted)...`);
+        pollJobUntilDone(job.id);
+      } catch (e) { toast(e.message); }
+    }
+
+    async function pollJobUntilDone(jobId) {
+      for (let i = 0; i < 40; i++) {
+        const detail = await api(`/api/jobs/${jobId}`);
+        if (detail.status === "completed" || detail.status === "failed") {
+          await loadJobs(jobId);
+          renderJobDetail(detail);
+          await loadLedger();
+          toast(detail.status === "completed" ? `Job #${jobId} completed!` : `Job #${jobId} failed.`);
+          return;
+        }
+        await new Promise(r => setTimeout(r, 400));
+      }
+    }
+
+    async function loadJobs(selectJobId = null) {
+      const jobs = await api("/api/jobs");
+      const sel = document.getElementById("jobHistorySelect");
+      if (!jobs.length) {
+        sel.innerHTML = `<option value="">No jobs run yet</option>`;
+        document.getElementById("jobExportButtons").style.display = "none";
+        return;
+      }
+      sel.innerHTML = jobs.map(j =>
+        `<option value="${j.id}">Job #${j.id} · ${esc(j.project_name)} · Master: ${j.use_master_glossary ? "ON" : "OFF"} · ${j.target_locale_mode} · ${j.status.toUpperCase()} (Cache ${j.cache_hit_rate_pct}%)</option>`
+      ).join("");
+      const targetId = selectJobId || jobs[0].id;
+      sel.value = String(targetId);
+      await loadJobDetail(targetId);
+    }
+
+    function renderSelectedProjectJobs() {}
+
+    async function loadJobDetail(jobId) {
+      if (!jobId) return;
+      activeJobId = jobId;
+      const detail = await api(`/api/jobs/${jobId}`);
+      renderJobDetail(detail);
+    }
+
+    function renderJobDetail(job) {
+      activeJobId = job.id;
+      document.getElementById("jobExportButtons").style.display = job.status === "completed" ? "flex" : "none";
+
+      document.getElementById("jobMetricsStrip").innerHTML = `
+        <div class="stat-box"><div class="val">${job.total_segments}</div><div class="lbl">Segments (${job.total_words} words)</div></div>
+        <div class="stat-box"><div class="val">${job.cache_hits} (${job.cache_hit_rate_pct}%)</div><div class="lbl">TM Cache Hits</div></div>
+        <div class="stat-box"><div class="val">${job.llm_calls}</div><div class="lbl">LLM Calls (${esc(job.llm_mode)})</div></div>
+        <div class="stat-box"><div class="val">${job.conflicts_count}</div><div class="lbl">Term Conflicts Flagged</div></div>
+        <div class="stat-box"><div class="val">${job.orthographic_adaptations}</div><div class="lbl">Ortho Adaptations</div></div>
+        <div class="stat-box"><div class="val">$${Number(job.total_estimated_cost_usd).toFixed(5)}</div><div class="lbl">Est. Gemini Cost (${job.estimated_tokens_saved} tok saved)</div></div>
+      `;
+
+      const cBox = document.getElementById("jobConflictsBox");
+      if (job.conflicts && job.conflicts.length) {
+        cBox.innerHTML = `<div class="conflict-banner"><strong>Terminology Conflicts Detected (Both Candidate Terms Flagged):</strong>` +
+          job.conflicts.map(c => `
+            <div style="margin-top:0.45rem">
+              <span class="badge b-conflict">CONFLICT: ${esc(c.source_term)}</span>
+              <ul style="margin:0.25rem 0 0 1.2rem">
+                ${c.candidates.map(cand => `
+                  <li><strong>${esc(cand.glossary_name)}</strong> (${cand.is_master ? "Master" : "Project"}):
+                    st-ZA <code>${esc(cand.target_st_za)}</code> | st-LS <code>${esc(cand.target_st_ls)}</code>
+                    ${cand.notes ? `— <em>${esc(cand.notes)}</em>` : ""}
+                  </li>`).join("")}
+              </ul>
+            </div>`).join("") + `</div>`;
+      } else {
+        cBox.innerHTML = `<p class="muted">Master Glossary: <strong>${job.use_master_glossary ? "ON" : "OFF"}</strong> · Active Glossaries: ${job.active_glossaries.map(g => esc(g.name)).join(", ") || "None"} · No conflicts.</p>`;
+      }
+
+      document.getElementById("jobSegmentsBox").innerHTML = (job.segments || []).map(s => `
+        <div class="segment-card">
+          <div class="segment-head">
+            <div>
+              <strong>Segment #${s.segment_index}</strong> · ${s.word_count} words ·
+              ${s.from_cache ? `<span class="badge b-cache">TM CACHE HIT</span>` : `<span class="badge b-llm">LLM + LOCALISER</span>`}
+              ${s.conflicts.length ? `<span class="badge b-conflict">${s.conflicts.length} CONFLICT(S)</span>` : ""}
+            </div>
+            <div>Ortho rules: <strong>${s.orthography_changes}</strong> · Confidence: <strong>${Math.round(s.confidence * 100)}%</strong></div>
+          </div>
+          <div><strong>EN:</strong> ${esc(s.source_text)}</div>
+          <div class="grid-2" style="gap:0.75rem;margin-top:0.4rem">
+            ${s.target_st_za ? `<div class="locale-box"><span class="badge b-za">st-ZA (PanSALB)</span><div style="margin-top:0.25rem">${esc(s.target_st_za)}</div></div>` : ""}
+            ${s.target_st_ls ? `<div class="locale-box"><span class="badge b-ls">st-LS (Lesotho)</span><div style="margin-top:0.25rem">${esc(s.target_st_ls)}</div></div>` : ""}
+          </div>
+          ${s.matched_terms.length ? `<div class="muted" style="margin-top:0.45rem"><strong>Glossary Matches:</strong> ${s.matched_terms.map(m => `<span class="badge ${m.is_master ? "b-master" : "b-project"}">${esc(m.source_term)} → ${esc(m.target_st_za)} [${esc(m.glossary_name)}]</span>`).join(" ")}</div>` : ""}
+          ${s.ambiguity_flags.length ? `<ul class="flag-list">${s.ambiguity_flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+        </div>`).join("");
+    }
+
+    async function downloadActivePDF() {
+      if (!activeJobId) return;
+      try {
+        const res = await api(`/api/jobs/${activeJobId}/report.pdf`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `lentswe_lab_report_job_${activeJobId}.pdf`; a.click();
+        URL.revokeObjectURL(url);
+        toast("Downloaded Pre-Translation PDF Report!");
+      } catch (e) { toast(e.message); }
+    }
+
+    async function downloadActiveExport(fmt) {
+      if (!activeJobId) return;
+      try {
+        const res = await api(`/api/jobs/${activeJobId}/export?format=${fmt}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `lentswe_lab_bilingual_job_${activeJobId}.${fmt}`; a.click();
+        URL.revokeObjectURL(url);
+      } catch (e) { toast(e.message); }
+    }
+
+    // --- Glossaries ---
+    async function loadGlossaries() {
+      const list = await api("/api/glossaries");
+      const tbody = document.getElementById("glossaryTableBody");
+      tbody.innerHTML = list.map(g => `
+        <tr>
+          <td><strong>${esc(g.name)}</strong><div class="muted">${esc(g.description)}</div></td>
+          <td>${esc(g.domain)}</td>
+          <td>${g.is_master ? `<span class="badge b-master">IN MASTER FOLDER</span>` : `<span class="badge b-project">Project Only</span>`}</td>
+          <td>${g.term_count}</td>
+          <td class="inline-row">
+            <button class="btn btn-sm" onclick="viewGlossaryTerms(${g.id})">View Terms</button>
+            <button class="btn btn-sm btn-accent" onclick="toggleMaster(${g.id}, ${!g.is_master})">${g.is_master ? "Remove from Master" : "Add to Master"}</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteGlossary(${g.id})">Delete</button>
+          </td>
+        </tr>`).join("");
+
+      const multi = document.getElementById("jobProjectGlossaries");
+      const nonMaster = list.filter(g => !g.is_master);
+      multi.innerHTML = nonMaster.length
+        ? nonMaster.map(g => `<option value="${g.id}">${esc(g.name)} (${g.term_count} terms)</option>`).join("")
+        : `<option disabled>All glossaries are currently in Master</option>`;
+    }
+
+    async function uploadGlossary() {
+      const fileInput = document.getElementById("gFile");
+      if (!fileInput.files.length) return toast("Choose a .csv or .json glossary file.");
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      if (document.getElementById("gName").value.trim()) fd.append("name", document.getElementById("gName").value.trim());
+      fd.append("domain", document.getElementById("gDomain").value.trim() || "general");
+      fd.append("is_master", document.getElementById("gIsMaster").checked ? "true" : "false");
+      try {
+        await api("/api/glossaries/upload", { method: "POST", body: fd });
+        fileInput.value = "";
+        document.getElementById("gName").value = "";
+        toast("Glossary uploaded!");
+        await loadGlossaries();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function toggleMaster(id, nextState) {
+      await api(`/api/glossaries/${id}/master`, {
+        method: "PATCH",
+        body: JSON.stringify({ is_master: nextState })
+      });
+      toast(nextState ? "Added to Master Glossary Folder!" : "Removed from Master Glossary Folder.");
+      await loadGlossaries();
+    }
+
+    async function deleteGlossary(id) {
+      if (!confirm("Delete this glossary?")) return;
+      await api(`/api/glossaries/${id}`, { method: "DELETE" });
+      toast("Glossary deleted.");
+      await loadGlossaries();
+    }
+
+    async function viewGlossaryTerms(id) {
+      const g = await api(`/api/glossaries/${id}`);
+      document.getElementById("glossaryDetailCard").style.display = "block";
+      document.getElementById("glossaryDetailTitle").textContent = `${g.name} (${g.terms.length} terms)`;
+      document.getElementById("glossaryTermsBody").innerHTML = g.terms.map(t => `
+        <tr>
+          <td><strong>${esc(t.source_term)}</strong></td>
+          <td>${esc(t.target_st_za)}</td>
+          <td>${esc(t.target_st_ls)}</td>
+          <td>${t.do_not_translate ? "Yes" : "No"}</td>
+          <td>${esc(t.notes)}</td>
+        </tr>`).join("");
+    }
+
+    async function runGlossaryAudit() {
+      const audit = await api("/api/glossaries/audit?use_master_glossary=true");
+      const box = document.getElementById("auditResultBox");
+      if (!audit.conflicts.length) {
+        box.innerHTML = `<p style="color:var(--success);font-weight:600">No conflicts across ${audit.active_glossaries.length} Master glossaries (${audit.total_unique_terms} terms).</p>`;
+        return;
+      }
+      box.innerHTML = `<div class="conflict-banner">
+        <strong>${audit.conflicts_count} conflicts across ${audit.active_glossaries.length} Master glossaries:</strong>
+        ${audit.conflicts.map(c => `
+          <div style="margin-top:0.4rem">
+            <span class="badge b-conflict">${esc(c.source_term)}</span>
+            ${c.candidates.map(cand => `<div style="margin-left:0.6rem">• <strong>${esc(cand.glossary_name)}</strong>: st-ZA <code>${esc(cand.target_st_za)}</code> | st-LS <code>${esc(cand.target_st_ls)}</code></div>`).join("")}
+          </div>`).join("")}
+      </div>`;
+    }
+
+    // --- Embedded Sesotho Orthography Localiser ---
+    function initLocaliserUI() {
+      document.getElementById("rulesCheckboxes").innerHTML = RULES_META.map(([key, label]) => `
+        <label class="rule-item">
+          <input type="checkbox" id="rule_${key}" checked onchange="runLocaliser()" />
+          <span>${esc(label)}</span>
+        </label>`).join("");
+
+      fetch("/api/localise/samples").then(r => r.json()).then(data => {
+        localiserSamples = data.samples || {};
+        const bar = document.getElementById("sampleButtonsBar");
+        Object.entries(localiserSamples).forEach(([id, sample]) => {
+          const btn = document.createElement("button");
+          btn.className = "btn btn-sm";
+          btn.textContent = sample.title;
+          btn.onclick = () => {
+            document.getElementById("locInput").value = sample.text;
+            runLocaliser();
+          };
+          bar.appendChild(btn);
+        });
+        if (localiserSamples["1"]) {
+          document.getElementById("locInput").value = localiserSamples["1"].text;
+          runLocaliser();
+        }
+      });
+    }
+
+    function debouncedLocalise() {
+      clearTimeout(locTimer);
+      locTimer = setTimeout(runLocaliser, 180);
+    }
+
+    function renderDiffTokens(tokens, highlight) {
+      if (!highlight) return esc(tokens.map(t => t.converted).join(""));
+      return tokens.map(t =>
+        t.changed
+          ? `<span class="word-modified" title="Original: ${esc(t.original)}">${esc(t.converted)}</span>`
+          : esc(t.converted)
+      ).join("");
+    }
+
+    async function runLocaliser() {
+      const text = document.getElementById("locInput").value;
+      if (!text.trim()) return;
+      const rules = {};
+      RULES_META.forEach(([key]) => { rules[key] = document.getElementById(`rule_${key}`).checked; });
+      const direction = document.getElementById("locDirection").value;
+      const highlight = document.getElementById("locHighlightDiff").checked;
+
+      try {
+        const res = await fetch("/api/localise", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, direction, source_locale: "auto", rules })
+        }).then(r => r.json());
+
+        document.getElementById("locDetected").textContent = `${res.detected_locale} (${Math.round(res.detection_confidence * 100)}%)`;
+        document.getElementById("locWords").textContent = res.word_count;
+        document.getElementById("locChanges").textContent = res.changes_count;
+        document.getElementById("locSpeed").textContent = `${res.processing_ms} ms`;
+
+        document.getElementById("locOutZA").innerHTML = renderDiffTokens(res.diff_ls_to_za, highlight);
+        document.getElementById("locOutLS").innerHTML = renderDiffTokens(res.diff_za_to_ls, highlight);
+      } catch (e) { toast("Localiser error: " + e.message); }
+    }
+
+    function copyText(id) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => toast("Copied to clipboard!"));
+    }
+
+    // --- Cache & Cost Ledger ---
+    async function loadLedger() {
+      const [cache, usage] = await Promise.all([api("/api/cache"), api("/api/llm/usage")]);
+      document.getElementById("ledgerStats").innerHTML = `
+        <div class="stat-box"><div class="val">${cache.total_entries}</div><div class="lbl">Cached TM Segments</div></div>
+        <div class="stat-box"><div class="val">${cache.total_hits}</div><div class="lbl">Total TM Cache Hits</div></div>
+        <div class="stat-box"><div class="val">${cache.estimated_tokens_saved}</div><div class="lbl">Est. Tokens Saved</div></div>
+        <div class="stat-box"><div class="val">${usage.total_calls}</div><div class="lbl">Total LLM Calls</div></div>
+        <div class="stat-box"><div class="val">${usage.total_prompt_tokens + usage.total_output_tokens}</div><div class="lbl">Total Logged Tokens</div></div>
+        <div class="stat-box"><div class="val">$${Number(usage.total_estimated_cost_usd).toFixed(5)}</div><div class="lbl">Cumulative Est. Cost</div></div>
+      `;
+      document.getElementById("cacheTableBody").innerHTML = cache.entries.map(e => `
+        <tr>
+          <td>${esc(e.source_text)}</td>
+          <td>${esc(e.target_st_za)}</td>
+          <td>${esc(e.target_st_ls)}</td>
+          <td><code>${esc(e.glossary_fingerprint)}</code></td>
+          <td><span class="badge b-cache">${e.hit_count}</span></td>
+        </tr>`).join("") || `<tr><td colspan="5" class="muted">No TM entries yet.</td></tr>`;
+
+      document.getElementById("llmLogsBody").innerHTML = usage.logs.map(l => `
+        <tr>
+          <td>#${l.job_id || "-"}</td>
+          <td>${esc(l.model)} <span class="badge b-llm">${esc(l.mode)}</span></td>
+          <td>${l.prompt_tokens}</td>
+          <td>${l.output_tokens}</td>
+          <td>$${Number(l.estimated_cost_usd).toFixed(6)}</td>
+          <td>${l.latency_ms} ms</td>
+          <td>${esc(l.status)}</td>
+        </tr>`).join("") || `<tr><td colspan="7" class="muted">No LLM calls logged yet.</td></tr>`;
+    }
+
+    async function clearCache() {
+      await api("/api/cache/clear", { method: "DELETE" });
+      toast("Translation Memory cache cleared.");
+      await loadLedger();
+    }
+
+    // Boot
+    (async function init() {
+      initLocaliserUI();
+      if (authToken) {
+        try {
+          currentUser = await api("/api/auth/me");
+          updateAuthVisibility();
+          await refreshAllData();
+          return;
+        } catch {
+          logout(true);
+        }
+      }
+      updateAuthVisibility();
+    })();
+  </script>
+</body>
+</html>

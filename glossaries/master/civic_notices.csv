@@ -1,0 +1,10 @@
+source_term,target_st_za,target_st_ls,do_not_translate,notes
+municipality,mmasepala,mmasepala,false,Local municipal authority
+community,setjhaba,sechaba,false,Local residents / public
+community leaders,baetapele ba setjhaba,baeta-pele ba sechaba,false,Civic and ward leadership
+clean water,metsi a hlwekileng,metsi a hloekileng,false,Potable municipal water supply
+electricity,motlakase,motlakase,false,Municipal power supply
+account,tlaleho ya ditshenyehelo,tlaleho ea litšenyehelo,false,Municipal rates and utility billing account
+statement,polelo ya semmuso,polelo ea se'muso,false,Official municipal press statement
+report,tlaleho ya tshebeletso,tlaleho ea tšebeletso,false,Service delivery fault report
+public consultation,ditherisano tsa setjhaba,litherisano tsa sechaba,false,Public participation meeting
